@@ -4,49 +4,30 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>赵庭凤 | 个人作品集</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- 导航栏 -->
   <header class="hero">
     <nav>
       <div class="logo">ZTF</div>
       <ul>
-        <li><a href="#about">关于我</a></li>
-        <li><a href="#skills">技能</a></li>
-        <li><a href="#projects">项目</a></li>
-        <!-- 注意这里，我们给它加了一个 id，用于触发弹窗 -->
-        <li><a href="javascript:void(0)" id="contact-btn">联系</a></li>
+        <!-- 把所有跳转链接都换成弹窗触发按钮 -->
+        <li><a href="javascript:void(0)" class="modal-btn" data-target="modal-about">关于我</a></li>
+        <li><a href="javascript:void(0)" class="modal-btn" data-target="modal-skills">技能</a></li>
+        <li><a href="javascript:void(0)" class="modal-btn" data-target="modal-projects">项目</a></li>
+        <li><a href="javascript:void(0)" class="modal-btn" data-target="modal-contact">联系</a></li>
       </ul>
     </nav>
     <div class="hero-content">
       <h1>你好，我是赵庭凤</h1>
       <p>计算机科学与技术专业学生 | 前端开发爱好者</p>
-      <a href="#projects" class="btn">查看我的项目</a>
+      <!-- 首页按钮依然保留跳转到底部的功能 -->
+      <a href="#projects-section" class="btn">查看我的项目</a>
     </div>
   </header>
 
-  <!-- 关于我 -->
-  <section id="about" class="section">
-    <h2>关于我</h2>
-    <p>我是一名热爱编程的学生，熟悉 HTML/CSS/JavaScript，正在学习 Linux 部署与工程实践。喜欢探索新技术，致力于将想法转化为现实。</p>
-  </section>
-
-  <!-- 技能 -->
-  <section id="skills" class="section">
-    <h2>技能</h2>
-    <div class="skill-list">
-      <span class="skill">HTML5</span>
-      <span class="skill">CSS3</span>
-      <span class="skill">JavaScript</span>
-      <span class="skill">Git</span>
-      <span class="skill">Linux</span>
-      <span class="skill">Nginx</span>
-    </div>
-  </section>
-
-  <!-- 项目展示 -->
-  <section id="projects" class="section">
+  <!-- 保留底部的展示板块 -->
+  <section id="projects-section" class="section">
     <h2>项目展示</h2>
     <div class="cards">
       <div class="card">
@@ -60,13 +41,57 @@
     </div>
   </section>
 
-  <!-- 页脚 -->
   <footer>
     <p>© 2026 赵庭凤 · 开发工具与工程实践期末作品</p>
   </footer>
 
-  <!-- 弹窗结构 (默认隐藏) -->
-  <div id="contact-modal" class="modal">
+  <!-- ================= 下面是四个弹窗结构 ================= -->
+
+  <!-- 1. 关于我 弹窗 -->
+  <div id="modal-about" class="modal">
+    <div class="modal-content">
+      <span class="close-btn">&times;</span>
+      <h2>关于我</h2>
+      <p>我是一名热爱编程的学生，熟悉 HTML/CSS/JavaScript，正在学习 Linux 部署与工程实践。喜欢探索新技术，致力于将想法转化为现实。</p>
+    </div>
+  </div>
+
+  <!-- 2. 技能 弹窗 -->
+  <div id="modal-skills" class="modal">
+    <div class="modal-content">
+      <span class="close-btn">&times;</span>
+      <h2>技能</h2>
+      <div class="skill-list" style="justify-content: center; margin-top: 20px;">
+        <span class="skill">HTML5</span>
+        <span class="skill">CSS3</span>
+        <span class="skill">JavaScript</span>
+        <span class="skill">Git</span>
+        <span class="skill">Linux</span>
+        <span class="skill">Nginx</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. 项目 弹窗 -->
+  <div id="modal-projects" class="modal">
+    <div class="modal-content">
+      <span class="close-btn">&times;</span>
+      <h2>项目</h2>
+      <div class="cards" style="margin-top: 20px;">
+        <div class="card" style="padding: 15px;">
+          <h3>个人作品集网站</h3>
+          <p>使用 HTML/CSS/JS 开发，部署在 Linux + Nginx 服务器上。</p>
+        </div>
+        <div class="card" style="padding: 15px; margin-top: 10px;">
+          <h3>更多项目</h3>
+          <p>正在努力开发中，敬请期待...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. 联系 弹窗 -->
+  <div id="modal-contact" class="modal">
     <div class="modal-content">
       <span class="close-btn">&times;</span>
       <h2>联系我</h2>
@@ -78,6 +103,6 @@
     </div>
   </div>
 
-  <script src="js/main.js"></script>
+  <script src="main.js"></script>
 </body>
 </html>

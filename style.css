@@ -13,7 +13,7 @@ body { font-family: "Microsoft YaHei", sans-serif; color: #333; line-height: 1.6
 nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 50px; background: rgba(255,255,255,0.3); backdrop-filter: blur(10px); }
 .logo { font-size: 28px; font-weight: bold; color: #6a5acd; letter-spacing: 2px; }
 nav ul { display: flex; list-style: none; gap: 30px; }
-nav a { color: #4a4a4a; text-decoration: none; font-weight: 500; transition: color 0.3s; }
+nav a { color: #4a4a4a; text-decoration: none; font-weight: 500; transition: color 0.3s; cursor: pointer; }
 nav a:hover { color: #6a5acd; }
 
 .hero-content { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 0 20px; }
@@ -26,7 +26,6 @@ nav a:hover { color: #6a5acd; }
 .section { padding: 80px 40px; max-width: 900px; margin: 0 auto; }
 .section h2 { font-size: 32px; margin-bottom: 30px; color: #6a5acd; position: relative; }
 .section h2::after { content: ''; position: absolute; left: 0; bottom: -8px; width: 40px; height: 4px; background: #e0c3fc; border-radius: 2px; }
-.section p { font-size: 18px; color: #555; }
 
 /* 技能标签 */
 .skill-list { display: flex; flex-wrap: wrap; gap: 15px; }
@@ -45,14 +44,14 @@ footer { text-align: center; padding: 30px; background: #f0e6fa; color: #6a5acd;
 
 /* ================= 弹窗 (Modal) 样式 ================= */
 .modal {
-  display: none; /* 默认隐藏 */
+  display: none; 
   position: fixed;
   z-index: 1000;
   left: 0;
   top: 0;
   width: 100%;
   height: 100%;
-  background-color: rgba(0,0,0,0.5); /* 半透明黑色背景 */
+  background-color: rgba(0,0,0,0.5); 
   backdrop-filter: blur(4px);
   align-items: center;
   justify-content: center;
@@ -63,7 +62,9 @@ footer { text-align: center; padding: 30px; background: #f0e6fa; color: #6a5acd;
   padding: 40px;
   border-radius: 16px;
   width: 90%;
-  max-width: 400px;
+  max-width: 500px; /* 稍微加宽一点 */
+  max-height: 80vh; /* 防止内容过长溢出屏幕 */
+  overflow-y: auto; /* 内容太长可以滚动 */
   box-shadow: 0 10px 30px rgba(0,0,0,0.2);
   text-align: center;
   position: relative;
@@ -89,5 +90,6 @@ footer { text-align: center; padding: 30px; background: #f0e6fa; color: #6a5acd;
 .close-btn:hover { color: #6a5acd; }
 
 .modal-content h2 { color: #6a5acd; margin-bottom: 20px; }
+.modal-content p { font-size: 18px; color: #444; text-align: left; margin-bottom: 10px;}
 .contact-info { text-align: left; display: inline-block; }
 .contact-info p { font-size: 18px; margin: 15px 0; color: #444; }
