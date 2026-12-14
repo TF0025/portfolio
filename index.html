@@ -3,106 +3,92 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>赵庭凤 | 个人作品集</title>
+  <title>欢迎来到赵庭凤的作品集</title>
+  <!-- 直接引入原来的样式表 -->
   <link rel="stylesheet" href="style.css">
+  <style>
+    /* 针对首页单独写一点样式，不影响后面的页面 */
+    .landing-page {
+      /* 和内容页一样的浅紫渐变背景 */
+      background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .landing-page h1 {
+      color: #333;
+      margin-bottom: 40px;
+      font-size: 36px;
+      text-shadow: 2px 2px 4px rgba(255,255,255,0.8);
+      letter-spacing: 2px;
+    }
+
+    /* 圆形照片的容器 */
+    .avatar-container {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 6px solid #fff;
+      box-shadow: 0 10px 25px rgba(106, 90, 205, 0.4);
+      cursor: pointer;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      /* 动画：缓慢浮动 */
+      animation: float 3s ease-in-out infinite;
+    }
+
+    /* 鼠标悬停时的放大效果 */
+    .avatar-container:hover {
+      transform: scale(1.08);
+      box-shadow: 0 15px 35px rgba(106, 90, 205, 0.6);
+    }
+
+    /* 里面照片的样式 */
+    .avatar-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover; /* 保证照片不变形 */
+    }
+
+    /* 提示文字 */
+    .landing-page p {
+      margin-top: 30px;
+      color: #666;
+      font-size: 18px;
+      animation: pulse 2s infinite;
+    }
+
+    /* 简单的动画效果 */
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+      100% { transform: translateY(0px); }
+    }
+    @keyframes pulse {
+      0% { opacity: 0.6; }
+      50% { opacity: 1; }
+      100% { opacity: 0.6; }
+    }
+  </style>
 </head>
 <body>
-  <header class="hero">
-    <nav>
-      <div class="logo">ZTF</div>
-      <ul>
-        <!-- 把所有跳转链接都换成弹窗触发按钮 -->
-        <li><a href="javascript:void(0)" class="modal-btn" data-target="modal-about">关于我</a></li>
-        <li><a href="javascript:void(0)" class="modal-btn" data-target="modal-skills">技能</a></li>
-        <li><a href="javascript:void(0)" class="modal-btn" data-target="modal-projects">项目</a></li>
-        <li><a href="javascript:void(0)" class="modal-btn" data-target="modal-contact">联系</a></li>
-      </ul>
-    </nav>
-    <div class="hero-content">
-      <h1>你好，我是赵庭凤</h1>
-      <p>计算机科学与技术专业学生 | 前端开发爱好者</p>
-      <!-- 首页按钮依然保留跳转到底部的功能 -->
-      <a href="#projects-section" class="btn">查看我的项目</a>
-    </div>
-  </header>
 
-  <!-- 保留底部的展示板块 -->
-  <section id="projects-section" class="section">
-    <h2>项目展示</h2>
-    <div class="cards">
-      <div class="card">
-        <h3>个人作品集网站</h3>
-        <p>使用 HTML/CSS/JS 开发，部署在 Linux + Nginx 服务器上。</p>
-      </div>
-      <div class="card">
-        <h3>更多项目</h3>
-        <p>正在努力开发中，敬请期待...</p>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <p>© 2026 赵庭凤 · 开发工具与工程实践期末作品</p>
-  </footer>
-
-  <!-- ================= 下面是四个弹窗结构 ================= -->
-
-  <!-- 1. 关于我 弹窗 -->
-  <div id="modal-about" class="modal">
-    <div class="modal-content">
-      <span class="close-btn">&times;</span>
-      <h2>关于我</h2>
-      <p>我是一名热爱编程的学生，熟悉 HTML/CSS/JavaScript，正在学习 Linux 部署与工程实践。喜欢探索新技术，致力于将想法转化为现实。</p>
-    </div>
+  <div class="landing-page">
+    <h1>Welcome to My Portfolio</h1>
+    
+    <!-- 点击这个 a 标签会跳转到 home.html -->
+    <a href="home.html" class="avatar-container">
+      <!-- 这里的 src 需要换成你自己的照片 -->
+      <!-- 你需要把你的照片放到文件夹里，然后改名字叫 avatar.jpg -->
+      <img src="avatar.jpg" alt="赵庭凤的照片">
+    </a>
+    
+    <p>点击照片进入</p>
   </div>
 
-  <!-- 2. 技能 弹窗 -->
-  <div id="modal-skills" class="modal">
-    <div class="modal-content">
-      <span class="close-btn">&times;</span>
-      <h2>技能</h2>
-      <div class="skill-list" style="justify-content: center; margin-top: 20px;">
-        <span class="skill">HTML5</span>
-        <span class="skill">CSS3</span>
-        <span class="skill">JavaScript</span>
-        <span class="skill">Git</span>
-        <span class="skill">Linux</span>
-        <span class="skill">Nginx</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- 3. 项目 弹窗 -->
-  <div id="modal-projects" class="modal">
-    <div class="modal-content">
-      <span class="close-btn">&times;</span>
-      <h2>项目</h2>
-      <div class="cards" style="margin-top: 20px;">
-        <div class="card" style="padding: 15px;">
-          <h3>个人作品集网站</h3>
-          <p>使用 HTML/CSS/JS 开发，部署在 Linux + Nginx 服务器上。</p>
-        </div>
-        <div class="card" style="padding: 15px; margin-top: 10px;">
-          <h3>更多项目</h3>
-          <p>正在努力开发中，敬请期待...</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 4. 联系 弹窗 -->
-  <div id="modal-contact" class="modal">
-    <div class="modal-content">
-      <span class="close-btn">&times;</span>
-      <h2>联系我</h2>
-      <div class="contact-info">
-        <p>📧 邮箱：zhaotingfeng@example.com</p>
-        <p>💬 微信：ztf_123456</p>
-        <p>🐙 GitHub：github.com/TF0025</p>
-      </div>
-    </div>
-  </div>
-
-  <script src="main.js"></script>
 </body>
 </html>
