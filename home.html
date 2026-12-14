@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>欢迎来到赵庭凤的作品集</title>
+  <!-- 直接引入原来的样式表 -->
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* 针对首页单独写一点样式，不影响后面的页面 */
+    .landing-page {
+      /* 和内容页一样的浅紫渐变背景 */
+      background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .landing-page h1 {
+      color: #333;
+      margin-bottom: 40px;
+      font-size: 36px;
+      text-shadow: 2px 2px 4px rgba(255,255,255,0.8);
+      letter-spacing: 2px;
+    }
+
+    /* 圆形照片的容器 */
+    .avatar-container {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 6px solid #fff;
+      box-shadow: 0 10px 25px rgba(106, 90, 205, 0.4);
+      cursor: pointer;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      /* 动画：缓慢浮动 */
+      animation: float 3s ease-in-out infinite;
+    }
+
+    /* 鼠标悬停时的放大效果 */
+    .avatar-container:hover {
+      transform: scale(1.08);
+      box-shadow: 0 15px 35px rgba(106, 90, 205, 0.6);
+    }
+
+    /* 里面照片的样式 */
+    .avatar-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover; /* 保证照片不变形 */
+    }
+
+    /* 提示文字 */
+    .landing-page p {
+      margin-top: 30px;
+      color: #666;
+      font-size: 18px;
+      animation: pulse 2s infinite;
+    }
+
+    /* 简单的动画效果 */
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+      100% { transform: translateY(0px); }
+    }
+    @keyframes pulse {
+      0% { opacity: 0.6; }
+      50% { opacity: 1; }
+      100% { opacity: 0.6; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="landing-page">
+    <h1>Welcome to My Portfolio</h1>
+    
+    <!-- 点击这个 a 标签会跳转到 home.html -->
+    <a href="home.html" class="avatar-container">
+      <!-- 这里的 src 需要换成你自己的照片 -->
+      <!-- 你需要把你的照片放到文件夹里，然后改名字叫 avatar.jpg -->
+      <img src="avatar.jpg" alt="赵庭凤的照片">
+    </a>
+    
+    <p>点击照片进入</p>
+  </div>
+
+</body>
+</html>
